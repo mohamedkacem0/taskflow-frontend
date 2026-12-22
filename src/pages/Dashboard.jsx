@@ -13,16 +13,23 @@ function Dashboard() {
   const [tasks, setTasks] = useState([]);
   const [selectedProject, setSelectedProject] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   const loadData = async () => {
     setLoading(true);
-    const [projectsRes, tasksRes] = await Promise.all([
-      projectsApi.getProjects(),
-      tasksApi.getTasks(selectedProject ? { projectId: selectedProject } : {}),
-    ]);
-    setProjects(projectsRes.data);
-    setTasks(tasksRes.data);
-    setLoading(false);
+    setError('');
+    try {
+      const [projectsRes, tasksRes] = await Promise.all([
+        projectsApi.getProjects(),
+        tasksApi.getTasks(selectedProject ? { projectId: selectedProject } : {}),
+      ]);
+      setProjects(projectsRes.data);
+      setTasks(tasksRes.data);
+    } catch {
+      setError('No se pudieron cargar los datos. Inténtalo de nuevo.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => { loadData(); }, [selectedProject]);
@@ -95,6 +102,8 @@ function Dashboard() {
                 {completedCount} de {tasks.length} tareas completadas
               </p>
             )}
+
+            {error && <p className="text-red-400 text-sm mb-3">{error}</p>}
 
             <TaskForm projects={projects} onCreate={handleCreateTask} />
 
