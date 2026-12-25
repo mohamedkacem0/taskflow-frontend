@@ -18,6 +18,7 @@ La API está en el plan gratuito de Render y se duerme cuando no se usa. El prim
 - Registro e inicio de sesión
 - Sesión persistente (localStorage)
 - Rutas protegidas
+- Modo demo sin registro: datos de ejemplo guardados solo en el navegador (`src/api/demo.js`)
 - Gestión de proyectos (crear, seleccionar, borrar)
 - Gestión de tareas (crear, completar, borrar, filtrar por proyecto)
 - Mensajes de error cuando algo falla

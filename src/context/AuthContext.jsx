@@ -1,4 +1,5 @@
 import { createContext, useContext, useState } from 'react';
+import { startDemo, endDemo } from '../api/demo';
 
 const AuthContext = createContext();
 
@@ -14,14 +15,23 @@ export function AuthProvider({ children }) { // children are the elements inside
     setUser(userData);
   };
 
+  // no account and no token: only a fake user and fake data in this browser
+  const loginDemo = () => {
+    const demoUser = { name: 'Invitado', isDemo: true };
+    startDemo();
+    localStorage.setItem('user', JSON.stringify(demoUser));
+    setUser(demoUser);
+  };
+
   const logout = () => {
+    endDemo();
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     setUser(null);
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, logout }}>
+    <AuthContext.Provider value={{ user, login, loginDemo, logout }}>
       {children}
     </AuthContext.Provider>
   );
