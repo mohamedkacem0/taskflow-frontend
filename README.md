@@ -1,5 +1,5 @@
 
-# Task Flow - Frontend
+# TaskFlow - Frontend
 
 Interfaz para gestionar tareas y proyectos, conectada a una API REST propia.
 
@@ -23,8 +23,8 @@ https://taskmanager-frontend-pearl.vercel.app
 ## Instalación local
 
 bash
-git clone https://github.com/mohamedkacem0/taskmanager-frontend.git
-cd taskmanager-frontend
+git clone https://github.com/mohamedkacem0/taskflow-frontend.git
+cd taskflow-frontend
 npm install
 
 
@@ -38,7 +38,7 @@ npm run dev
 
 
 ## Backend
-https://github.com/mohamedkacem0/taskmanager-backend
+https://github.com/mohamedkacem0/taskflow-backend
 
 ## Capturas
 

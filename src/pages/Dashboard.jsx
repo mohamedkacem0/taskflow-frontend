@@ -35,29 +35,57 @@ function Dashboard() {
   useEffect(() => { loadData(); }, [selectedProject]);
 
   const handleCreateProject = async (name) => {
-    await projectsApi.createProject(name);
+    try {
+      await projectsApi.createProject(name);
+    } catch {
+      setError('No se pudo crear el proyecto. Inténtalo de nuevo.');
+      return false;
+    }
     loadData();
+    return true;
   };
 
   const handleDeleteProject = async (id) => {
-    await projectsApi.deleteProject(id);
+    try {
+      await projectsApi.deleteProject(id);
+    } catch {
+      setError('No se pudo borrar el proyecto. Inténtalo de nuevo.');
+      return;
+    }
+    // changing selectedProject already reloads the data (see useEffect)
     if (selectedProject === id) setSelectedProject(null);
-    loadData();
+    else loadData();
   };
 
   const handleCreateTask = async (data) => {
-    await tasksApi.createTask({ ...data, projectId: data.projectId || selectedProject });
+    try {
+      await tasksApi.createTask({ ...data, projectId: data.projectId || selectedProject });
+    } catch {
+      setError('No se pudo crear la tarea. Inténtalo de nuevo.');
+      return false;
+    }
     loadData();
+    return true;
   };
 
   const handleToggleTask = async (task) => {
     const newStatus = task.status === 'completed' ? 'pending' : 'completed';
-    await tasksApi.updateTask(task.id, { ...task, status: newStatus });
+    try {
+      await tasksApi.updateTask(task.id, { status: newStatus });
+    } catch {
+      setError('No se pudo actualizar la tarea. Inténtalo de nuevo.');
+      return;
+    }
     loadData();
   };
 
   const handleDeleteTask = async (id) => {
-    await tasksApi.deleteTask(id);
+    try {
+      await tasksApi.deleteTask(id);
+    } catch {
+      setError('No se pudo borrar la tarea. Inténtalo de nuevo.');
+      return;
+    }
     loadData();
   };
 
@@ -96,7 +124,7 @@ function Dashboard() {
             onDelete={handleDeleteProject}
           />
 
-          <div className="flex-1">
+          <div className="flex-1 min-w-0">
             {tasks.length > 0 && (
               <p className="text-slate-500 text-sm mb-3">
                 {completedCount} de {tasks.length} tareas completadas

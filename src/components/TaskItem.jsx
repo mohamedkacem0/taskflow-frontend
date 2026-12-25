@@ -8,6 +8,7 @@ function TaskItem({ task, onToggle, onDelete }) {
       <div className="flex items-center gap-3 min-w-0">
         <button
           onClick={() => onToggle(task)}
+          aria-label={`${isCompleted ? 'Marcar como pendiente' : 'Marcar como completada'}: ${task.title}`}
           className={`flex-shrink-0 w-5 h-5 rounded-full border-2 flex items-center justify-center transition ${
             isCompleted
               ? 'bg-blue-600 border-blue-600'
@@ -26,7 +27,8 @@ function TaskItem({ task, onToggle, onDelete }) {
       </div>
       <button
         onClick={() => onDelete(task.id)}
-        className="flex-shrink-0 text-slate-600 hover:text-red-400 opacity-0 group-hover:opacity-100 transition p-1"
+        aria-label={`Borrar tarea ${task.title}`}
+        className="flex-shrink-0 text-slate-600 hover:text-red-400 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition p-1"
       >
         <Trash2 className="w-4 h-4" />
       </button>

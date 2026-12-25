@@ -4,11 +4,11 @@ import { Folder, Layers, X, Plus } from 'lucide-react';
 function ProjectSidebar({ projects, selectedProject, onSelect, onCreate, onDelete }) {
   const [newProject, setNewProject] = useState('');
 
-  const handleCreate = (e) => {
+  const handleCreate = async (e) => {
     e.preventDefault();
     if (!newProject.trim()) return;
-    onCreate(newProject);
-    setNewProject('');
+    const created = await onCreate(newProject);
+    if (created) setNewProject('');
   };
 
   return (
@@ -33,7 +33,7 @@ function ProjectSidebar({ projects, selectedProject, onSelect, onCreate, onDelet
         <div key={p.id} className="group flex items-center">
           <button
             onClick={() => onSelect(p.id)}
-            className={`flex-1 flex items-center gap-2 text-left px-3 py-2 rounded-lg mb-1 truncate text-sm transition ${
+            className={`flex-1 min-w-0 flex items-center gap-2 text-left px-3 py-2 rounded-lg mb-1 truncate text-sm transition ${
               selectedProject === p.id
                 ? 'bg-blue-600 text-white'
                 : 'text-slate-300 hover:bg-slate-700/50'
@@ -44,7 +44,8 @@ function ProjectSidebar({ projects, selectedProject, onSelect, onCreate, onDelet
           </button>
           <button
             onClick={() => onDelete(p.id)}
-            className="text-slate-600 hover:text-red-400 opacity-0 group-hover:opacity-100 transition p-1.5 mr-1"
+            aria-label={`Borrar proyecto ${p.name}`}
+            className="text-slate-600 hover:text-red-400 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition p-1.5 mr-1"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -55,11 +56,12 @@ function ProjectSidebar({ projects, selectedProject, onSelect, onCreate, onDelet
         <input
           type="text"
           placeholder="Nuevo proyecto..."
+          aria-label="Nuevo proyecto"
           value={newProject}
           onChange={(e) => setNewProject(e.target.value)}
           className="w-full pl-3 pr-8 py-2 text-sm rounded-lg bg-slate-900/60 border border-slate-700 text-white placeholder-slate-500 outline-none focus:ring-2 focus:ring-blue-500"
         />
-        <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 hover:text-blue-400">
+        <button type="submit" aria-label="Crear proyecto" className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 hover:text-blue-400">
           <Plus className="w-4 h-4" />
         </button>
       </form>
