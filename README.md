@@ -17,6 +17,7 @@ https://taskmanager-frontend-pearl.vercel.app
 - Registro e inicio de sesión
 - Sesión persistente (localStorage)
 - Rutas protegidas
+- Modo demo sin registro: datos de ejemplo guardados solo en el navegador (`src/api/demo.js`)
 - Gestión de proyectos (crear, seleccionar, borrar)
 - Gestión de tareas (crear, completar, borrar, filtrar por proyecto)
 

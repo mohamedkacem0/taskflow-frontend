@@ -10,7 +10,7 @@ function Login() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const { login } = useAuth();
+  const { login, loginDemo } = useAuth();
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -88,6 +88,15 @@ function Login() {
           >
             {loading ? 'Entrando...' : 'Entrar'}
           </button>
+
+          <button
+            type="button"
+            onClick={loginDemo}
+            className="w-full mt-3 border border-slate-600 hover:border-blue-400 text-slate-200 font-medium py-2.5 rounded-lg transition"
+          >
+            Ver demo
+          </button>
+          <p className="text-slate-400 text-xs text-center mt-2">Sin registro, con datos de ejemplo</p>
 
           <p className="text-slate-400 text-sm text-center mt-6">
             ¿No tienes cuenta?{' '}

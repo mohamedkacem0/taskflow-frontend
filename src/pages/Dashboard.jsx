@@ -125,6 +125,12 @@ function Dashboard() {
           />
 
           <div className="flex-1 min-w-0">
+            {user?.isDemo && (
+              <p className="bg-blue-500/10 border border-blue-500/30 text-blue-200 text-sm p-3 rounded-lg mb-4">
+                Estás en la demo. Los datos son de ejemplo y solo se guardan en tu navegador.
+              </p>
+            )}
+
             {tasks.length > 0 && (
               <p className="text-slate-500 text-sm mb-3">
                 {completedCount} de {tasks.length} tareas completadas
