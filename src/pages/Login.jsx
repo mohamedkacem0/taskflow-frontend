@@ -52,10 +52,11 @@ function Login() {
           )}
 
           <div className="mb-4">
-            <label className="block text-slate-300 text-sm mb-1.5">Email</label>
+            <label htmlFor="email" className="block text-slate-300 text-sm mb-1.5">Email</label>
             <div className="relative">
               <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
+                id="email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -66,10 +67,11 @@ function Login() {
           </div>
 
           <div className="mb-6">
-            <label className="block text-slate-300 text-sm mb-1.5">Contraseña</label>
+            <label htmlFor="password" className="block text-slate-300 text-sm mb-1.5">Contraseña</label>
             <div className="relative">
               <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
+                id="password"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
