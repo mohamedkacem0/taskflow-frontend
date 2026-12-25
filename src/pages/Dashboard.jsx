@@ -133,7 +133,7 @@ function Dashboard() {
 
             {tasks.length > 0 && (
               <p className="text-slate-500 text-sm mb-3">
-                {completedCount} de {tasks.length} tareas completadas
+                {`${completedCount} de ${tasks.length} tareas completadas`}
               </p>
             )}
 
